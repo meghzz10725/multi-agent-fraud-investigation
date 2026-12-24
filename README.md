@@ -1,49 +1,139 @@
-# FraudLens AI v2
-Evidence-first financial fraud investigation research prototype. Synthetic data, fictional policies and human review only. Not a PayPal product or a real payment authorization system.
+# FraudLens AI
 
-## Run locally (Windows PowerShell, Python 3.12)
-Extract the ZIP, open the fraudlens-ai folder in VS Code. The default has no paid APIs or model downloads.
+**Evidence-first financial fraud investigation using machine learning, temporal knowledge graphs, retrieval and multi-agent AI.**
+
+FraudLens AI is a research prototype that turns a synthetic transaction into a risk assessment, an inspectable transaction network, relevant fictional policy evidence and a human-review report. It compares single-agent and multi-agent investigation on the same case evidence. It is not a PayPal product, uses no real payment data, and does not authorize or block payments.
+
+## Highlights
+
+- Five candidate ML models with chronological train/validation/test splits and validation-only model/threshold selection.
+- As-of transaction knowledge graph linking accounts, devices, merchants and transactions, with no future history.
+- Lexical, local semantic (LSA + domain concepts), hybrid and graph-augmented policy retrieval.
+- LangGraph single controller and multi-specialist workflows, with an optional Groq-hosted LLM selecting exact case-scoped evidence IDs.
+- Source-derived factual rendering, strict claim validation, labelled deterministic fallback, bounded tool calls, request pacing, bounded retries and resumable experiments.
+- FastAPI, a browser-based analyst console, JSON export, and saved ML/retrieval/LLM evaluation results.
+
+## Architecture
+
+```mermaid
+flowchart TD
+    T["Synthetic transaction stream"] --> D["SQLite + temporal features"]
+    D --> R["ML risk scoring"]
+    D --> G["As-of knowledge graph"]
+    R --> P["Policy retrieval"]
+    G --> P
+    R --> E["Case-scoped evidence"]
+    G --> E
+    P --> E
+    E --> O["Offline controller"]
+    E --> S["Live single-agent"]
+    E --> M["Live multi-specialist"]
+    M --> A["Risk, graph, policy specialists"]
+    A --> C["Synthesis selector"]
+    S --> V["Validate claim IDs and tool access"]
+    C --> V
+    V --> N["Source-derived report / labelled fallback"]
+    O --> H["Human-review recommendation"]
+    N --> H
+    H --> U["FastAPI dashboard + JSON export"]
+```
+
+Live provider requests are serialized and paced per process/model, even when LangGraph schedules independent specialists concurrently.
+
+## Quick start (Windows, Python 3.12 or 3.13)
+
+Python 3.13.7 was used for the recorded Windows live investigation.
+
 ```powershell
-py -3.12 -m venv .venv
+py -3.13 -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements-llm.txt
-$env:OMP_NUM_THREADS="1"
-$env:OPENBLAS_NUM_THREADS="1"
+.\.venv\Scripts\python.exe run_demo.py
+```
+
+Open http://127.0.0.1:8000 (dashboard) or http://127.0.0.1:8000/docs (API). No API key is necessary for the offline demo. If Python 3.12 is installed instead, use `py -3.12`. On Linux/macOS, use `python3 -m venv .venv` and `.venv/bin/python`.
+
+To reproduce the offline experiments explicitly (with the server stopped):
+
+```powershell
 .\.venv\Scripts\python.exe -m fraudlens prepare --n 12000 --seed 42
 .\.venv\Scripts\python.exe -m fraudlens evaluate --n 80 --seed 42
 .\.venv\Scripts\python.exe -m pytest -q
 .\.venv\Scripts\python.exe -m uvicorn fraudlens.api:app --host 127.0.0.1 --port 8000
 ```
-Alternatively, after dependency installation run ` .\.venv\Scripts\python.exe run_demo.py ` to generate missing artifacts, evaluate and launch in one command.
 
-Open http://127.0.0.1:8000 for the dashboard and /docs for Swagger. Stop with Ctrl+C. On Linux/macOS substitute python3 for py -3.12 and .venv/bin/python for the Windows executable.
-Generate/training writes artifacts; do not run it while serving the API. Never load external pickle/joblib files.
+Preparation regenerates the local model/data; it should not be run during an unfinished live benchmark. Never load an untrusted joblib/pickle.
 
 ## Demo walkthrough
-1. Search transaction T005000, click it; amount, threshold, risk score, graph, sensitivity and evidence notes are served by the Python API.
-2. Change retrieval strategy and re-investigate. Graph mode connects evidence IDs -> concepts -> policy IDs with explicit paths. Local semantic uses LSA plus a domain concept index (not a pretrained neural embedding model). Hybrid combines lexical and semantic scores. Policy docs are illustrative, not official guidance.
-3. Switch single/multi offline controller; both use the same three read-only tools. They are deterministic extractive controllers, not LLMs.
-4. Export a report. View Experiments for actual generated model comparisons, retrieval, graph ablation and controller latency.
-5. Optional live LLM modes add model-driven tool calling (single model vs three specialists + synthesizer) with bounded LangGraph tool loops. Narrative is unverified; IDs are checked against known evidence only, not factual entailment.
 
-## Optional live LLM (Groq)
-No key is included. Obtain a key and check account availability of a tool-capable model; never send credentials in chat or commit them.
+1. Search for transaction **T005000** and run an investigation. Inspect the model score, review threshold, graph, sensitivity analysis and policy evidence.
+2. Change retrieval strategy and compare the retrieved policies and explicit evidence paths.
+3. Compare deterministic offline single/multi controllers, which share the same read-only tools.
+4. Optionally run a configured live LLM investigation, inspect specialist statuses and the grounded report, and expand the raw audit.
+5. Export the report as JSON. Explore model/retrieval comparisons and previously saved live benchmarks on the Experiments page.
+
+See [example_live_report.json](results/example_live_report.json) for the verified dashboard export from T005000.
+
+## Optional live LLM investigation
+
+Install requirements-llm.txt. Set `GROQ_API_KEY` securely in your local environment and choose a tool-capable model available to your account. Never commit or publish keys. The recorded model was `openai/gpt-oss-20b`.
+
 ```powershell
-$env:GROQ_API_KEY="YOUR_KEY"
-$env:FRAUDLENS_LLM_MODEL="YOUR_AVAILABLE_TOOL_CAPABLE_MODEL"
+$env:FRAUDLENS_LLM_MODEL="openai/gpt-oss-20b"
 .\.venv\Scripts\python.exe -m fraudlens investigate T005000 --llm-model $env:FRAUDLENS_LLM_MODEL --multi-agent
 .\.venv\Scripts\python.exe -m fraudlens evaluate-llm --llm-model $env:FRAUDLENS_LLM_MODEL --n 3
 ```
-Live experiment explicitly incurs provider calls; measures failure, latency, tool/citation coverage and reported tokens. It is not a factuality benchmark. To expose LLM button on local dashboard, set $env:FRAUDLENS_ENABLE_LLM_HTTP="1" before restarting the local server. NEVER enable this unauthenticated paid endpoint on a public host. Keep the default disabled. Remove environment variables after use. Provider calls have not been run here; tested with injected fake model messages.
 
-## Optional neural semantic retrieval
-Install requirements-embeddings.txt separately. Obtain a trusted sentence-transformers embedding model locally (for example all-MiniLM-L6-v2); set FRAUDLENS_EMBEDDING_MODEL to its local folder before starting API. Default is reproducible no-download LSA/domain concepts. The optional transformer branch is implemented but not run here (download unavailable).
+The live benchmark makes paid or quota-limited provider calls. The 21-second pacing means a three-case benchmark can take around 11 minutes. Checkpoint: `artifacts/llm_metrics_paced.json`. If stopped by a quota limit, wait for the relevant reset and resume with identical settings:
 
-## Reproduce browser smoke
-Install playwright and run python -m playwright install chromium. Start uvicorn on port 8765, then python scripts/browser_smoke.py. Set CHROMIUM_PATH to an alternative executable if appropriate. Tests require 6,000+ generated rows and evaluated benchmarks.
+```powershell
+.\.venv\Scripts\python.exe -m fraudlens evaluate-llm --llm-model $env:FRAUDLENS_LLM_MODEL --n 3 --resume
+```
 
-## Deploy / publish
-Dockerfile builds the no-key dashboard and benchmark artifacts. Run docker build -t fraudlens-ai . then docker run --rm -p 127.0.0.1:8000:8000 fraudlens-ai. Docker build not verified here (Docker unavailable).
-For GitHub, make a new repository under your own account, then git init, git add ., git commit -m "FraudLens AI v2", git branch -M main, git remote add origin YOUR_REPOSITORY_URL, git push -u origin main. CI is supplied but remote runs not verified. Deploy the Dockerfile on a host that supports Python containers; map the platform's port as required. Keep paid LLM API disabled on public demos; no auth/rate limiting for public paid inference. No remote GitHub or deployment was created.
+Completed investigations are not repeated; a partially completed investigation may repeat some calls. Checkpoint validation requires unchanged case IDs, model, inputs, and selected source code. To enable live HTTP locally, set `$env:FRAUDLENS_ENABLE_LLM_HTTP="1"` before launching uvicorn on 127.0.0.1. Keep the unauthenticated live endpoint disabled on any public deployment.
 
-## Results and caveats
-The results/ directory contains an actual seeded run and example case; the dashboard reads freshly generated artifacts/ outputs. AP is average precision, not interpolated PR-AUC. Synthetic benchmark results should not be marketed as real fraud accuracy. Rule-defined policy targets and authored paraphrases are internal sanity tests, not blinded analyst labels. Both offline controllers intentionally share identical evidence; no claim multi-agent improves correctness. The enhanced forest improved precision versus same-data base forest but recall decreased. Graph policy coverage did not improve versus lexical or hybrid in the evaluated sample. See RESULTS.md for numbers and BLUEPRINT.md for design. No production usage, protected payment data, financial decisions, fine-tuning, or external model quality claims.
+## Evaluation summary
+
+| Experiment | Measured result |
+|---|---|
+| Synthetic dataset | 12,000 transactions; chronological 60/20/20 |
+| Selected enhanced random forest | AP 0.1703; ROC-AUC 0.7872; precision 0.2632; recall 0.1980 (reference run) |
+| Retrieval sanity benchmark | Recall@2: lexical 86.7%; semantic/hybrid 100% across 30 curated queries |
+| Temporal graph consistency | 80/80 sampled held-out cases |
+| Live single-agent and multi-agent | 3/3 valid grounded selections each; 100% required tool and citation-ID coverage |
+| Live token usage | 3,292 vs 4,367 mean tokens; single-agent consumed 24.6% fewer tokens in this sample |
+| Automated tests | 32 passed in development environment (including simulated provider tests) |
+
+The live comparison covers only three synthetic held-out cases. It demonstrates operational evidence-selection success, not 100% fraud accuracy or independently verified factual entailment. Multi-agent mode returned no measured coverage improvement and consumed more tokens. Elapsed times include deliberate pacing. See [RESULTS.md](RESULTS.md) and [BLUEPRINT.md](BLUEPRINT.md).
+
+## Repository layout
+
+```text
+fraudlens/     Data, ML, graph/retrieval, workflows, agents, provider, API, evaluation
+policies/      Fictional policy documents and curated evaluation queries
+web/           Analyst dashboard
+tests/         Automated tests, including simulated provider behavior
+scripts/       Optional Playwright smoke tests
+results/       Reference experiment artifacts and verified synthetic live export
+artifacts/     Generated local files (excluded from version control)
+.github/       CI configuration
+Dockerfile    Offline demo container definition
+```
+
+## Browser checks and optional neural retrieval
+
+Install Playwright and Chromium separately, start uvicorn on port 8765 and run `python scripts/browser_smoke.py` and `python scripts/browser_live_smoke.py`. The latter uses mocked provider responses and no quota. Updated v2.3 browser automation was blocked by a missing development Chromium binary; the actual Windows browser investigation, benchmark display and export were verified manually.
+
+An optional sentence-transformers branch can use a trusted local embedding model via `FRAUDLENS_EMBEDDING_MODEL` after installing requirements-embeddings.txt. This branch was not evaluated. The default reproducible semantic retrieval uses LSA/domain concepts, not a pretrained neural encoder.
+
+## Deployment and limitations
+
+The Dockerfile defines an offline demo image. Build/run instructions:
+```bash
+docker build -t fraudlens-ai .
+docker run --rm -p 127.0.0.1:8000:8000 fraudlens-ai
+```
+Docker build and remote CI are not yet verified. Do not enable unauthenticated live inference publicly. Saved live metrics must be copied into the deployment artifacts directory if displaying them in a public demo; the default image provides offline reports.
+
+The data, policy content and labels are synthetic. Graph association is not proof of fraud. Risk sensitivity is not causal, and model scores are not calibrated real-world fraud probabilities. Graph-augmented retrieval did not outperform lexical/hybrid case-policy coverage on the internal sample. Production adoption would require independent analyst labels, representative authorized data, calibration, fairness/privacy review, monitoring, authentication and stronger security controls.
+
+**Author:** Meghana R. — independent portfolio research project.
