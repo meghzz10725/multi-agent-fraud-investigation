@@ -6,7 +6,7 @@ from fastapi.staticfiles import StaticFiles
 from .workflow import build_workflow,investigate
 from .data import ROOT,ART,list_cases
 from .offline import run_offline
-app=FastAPI(title="FraudLens AI",version="2.3.0")
+app=FastAPI(title="Multi-Agent Financial Fraud Investigation System",version="2.3.0")
 app.mount("/static",StaticFiles(directory=ROOT/"web"),name="static")
 @lru_cache(maxsize=4)
 def workflow(mode="graph"): return build_workflow(mode,os.getenv("FRAUDLENS_EMBEDDING_MODEL") or None)

@@ -3,7 +3,7 @@ from .data import generate,save_data
 from .ml import train
 
 def main():
-    p=argparse.ArgumentParser(description="FraudLens synthetic case demo")
+    p=argparse.ArgumentParser(description="Multi-Agent Fraud Investigation System")
     sub=p.add_subparsers(dest="command",required=True)
     a=sub.add_parser("prepare"); a.add_argument("--n",type=int,default=12000); a.add_argument("--seed",type=int,default=42)
     a=sub.add_parser("investigate"); a.add_argument("tx_id"); a.add_argument("--llm-model"); a.add_argument("--multi-agent",action="store_true")

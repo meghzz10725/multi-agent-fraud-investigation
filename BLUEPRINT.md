@@ -1,4 +1,4 @@
-# FraudLens AI v2.3 — technical design
+# Multi-Agent Financial Fraud Investigation System v2.3 — technical design
 ## System
 FastAPI + vanilla JS analyst dashboard. Transaction lookup (SQLite) -> LangGraph supervisor -> parallel model and graph specialist tools -> policy retrieval -> synthesis + structural validation -> extractive controller or optional case-scoped tool-calling LLM. No write access from investigator tools. No fraud verdict. CLI shares backend.
 ## Data and ML

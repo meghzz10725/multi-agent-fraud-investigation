@@ -1,4 +1,4 @@
-# FraudLens AI — measured results
+# Multi-Agent Financial Fraud Investigation System — measured results
 
 ## Offline reference run (v2)
 Numbers below are from the original development run; Windows reruns may differ slightly due to library/environment differences.

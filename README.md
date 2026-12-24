@@ -1,8 +1,8 @@
-# FraudLens AI
+# Multi-Agent Financial Fraud Investigation System
 
 **Evidence-first financial fraud investigation using machine learning, temporal knowledge graphs, retrieval and multi-agent AI.**
 
-FraudLens AI is a research prototype that turns a synthetic transaction into a risk assessment, an inspectable transaction network, relevant fictional policy evidence and a human-review report. It compares single-agent and multi-agent investigation on the same case evidence. It is not a PayPal product, uses no real payment data, and does not authorize or block payments.
+Multi-Agent Financial Fraud Investigation System is a research prototype that turns a synthetic transaction into a risk assessment, an inspectable transaction network, relevant fictional policy evidence and a human-review report. It compares single-agent and multi-agent investigation on the same case evidence. It is not a PayPal product, uses no real payment data, and does not authorize or block payments.
 
 ## Highlights
 
@@ -129,8 +129,8 @@ An optional sentence-transformers branch can use a trusted local embedding model
 
 The Dockerfile defines an offline demo image. Build/run instructions:
 ```bash
-docker build -t fraudlens-ai .
-docker run --rm -p 127.0.0.1:8000:8000 fraudlens-ai
+docker build -t multi-agent-fraud-investigation .
+docker run --rm -p 127.0.0.1:8000:8000 multi-agent-fraud-investigation
 ```
 Docker build and remote CI are not yet verified. Do not enable unauthenticated live inference publicly. Saved live metrics must be copied into the deployment artifacts directory if displaying them in a public demo; the default image provides offline reports.
 

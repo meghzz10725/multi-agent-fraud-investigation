@@ -1,4 +1,4 @@
-name: FraudLens checks
+name: Fraud Investigation checks
 on: [push, pull_request]
 jobs:
   tests:
