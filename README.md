@@ -1,139 +1,434 @@
 # Multi-Agent Financial Fraud Investigation System
 
-**Evidence-first financial fraud investigation using machine learning, temporal knowledge graphs, retrieval and multi-agent AI.**
+An end-to-end AI-powered research system for investigating
+financial transactions using machine learning, knowledge graphs,
+retrieval-augmented generation (RAG), and multi-agent AI.
 
-Multi-Agent Financial Fraud Investigation System is a research prototype that turns a synthetic transaction into a risk assessment, an inspectable transaction network, relevant fictional policy evidence and a human-review report. It compares single-agent and multi-agent investigation on the same case evidence. It is not a PayPal product, uses no real payment data, and does not authorize or block payments.
+The system combines transaction risk scoring, historical
+relationship analysis, policy retrieval, and evidence-backed
+LLM investigations to support human decision-making.
 
-## Highlights
+## Live Demo
 
-- Five candidate ML models with chronological train/validation/test splits and validation-only model/threshold selection.
-- As-of transaction knowledge graph linking accounts, devices, merchants and transactions, with no future history.
-- Lexical, local semantic (LSA + domain concepts), hybrid and graph-augmented policy retrieval.
-- LangGraph single controller and multi-specialist workflows, with an optional Groq-hosted LLM selecting exact case-scoped evidence IDs.
-- Source-derived factual rendering, strict claim validation, labelled deterministic fallback, bounded tool calls, request pacing, bounded retries and resumable experiments.
-- FastAPI, a browser-based analyst console, JSON export, and saved ML/retrieval/LLM evaluation results.
+- [Live Application](https://multi-agent-fraud-investigation.onrender.com/)
+- [FastAPI Documentation](https://multi-agent-fraud-investigation.onrender.com/docs)
 
-## Architecture
+The public dashboard supports offline investigations and experiment
+visualization without an API key. Live LLM investigations are
+protected by a private access code.
+
+Note: The application is hosted on Render's free tier.
+The first request after inactivity may take a minute to load.
+
+## Key Features
+
+- ML-based fraud risk scoring across 12,000 synthetic transactions.
+- Comparison of five machine learning model configurations.
+- Temporal knowledge graphs connecting transactions, accounts,
+  devices, and merchants.
+- Lexical, semantic, hybrid, and graph-augmented policy retrieval.
+- LangGraph-based single-agent and multi-agent investigations.
+- LLM tool calling for risk, graph, and policy analysis.
+- Evidence-grounded reports with citation validation.
+- Source-derived factual rendering and deterministic fallback.
+- Provider rate-limit handling, request pacing, and resumable
+  experiments.
+- Private access protection for live LLM inference.
+- Interactive dashboard, experiment visualization, and JSON export.
+- Automated testing and cloud deployment.
+
+## System Architecture
 
 ```mermaid
 flowchart TD
-    T["Synthetic transaction stream"] --> D["SQLite + temporal features"]
-    D --> R["ML risk scoring"]
-    D --> G["As-of knowledge graph"]
-    R --> P["Policy retrieval"]
-    G --> P
-    R --> E["Case-scoped evidence"]
-    G --> E
-    P --> E
-    E --> O["Offline controller"]
-    E --> S["Live single-agent"]
-    E --> M["Live multi-specialist"]
-    M --> A["Risk, graph, policy specialists"]
-    A --> C["Synthesis selector"]
-    S --> V["Validate claim IDs and tool access"]
-    C --> V
-    V --> N["Source-derived report / labelled fallback"]
-    O --> H["Human-review recommendation"]
-    N --> H
-    H --> U["FastAPI dashboard + JSON export"]
+    A[Synthetic Transaction Data] --> B[SQLite and Temporal Features]
+
+    B --> C[ML Risk Scoring]
+    B --> D[Transaction Knowledge Graph]
+
+    C --> E[Policy Retrieval]
+    D --> E
+
+    C --> F[Case Evidence]
+    D --> F
+    E --> F
+
+    F --> G[Single-Agent Investigator]
+    F --> H[Multi-Agent Investigator]
+    F --> O[Offline Controller]
+
+    H --> I[Risk Specialist]
+    H --> J[Graph Specialist]
+    H --> K[Policy Specialist]
+
+    I --> L[Synthesis Agent]
+    J --> L
+    K --> L
+
+    G --> M[Evidence Validation]
+    L --> M
+
+    M --> N[Source-Grounded Investigation Report]
+    O --> N
+
+    N --> P[FastAPI Dashboard and JSON Export]
 ```
 
-Live provider requests are serialized and paced per process/model, even when LangGraph schedules independent specialists concurrently.
+Live LLM workflows use LangGraph orchestration and a Groq-hosted
+GPT-OSS-20B model. Requests are deliberately paced to respect
+provider quotas.
 
-## Quick start (Windows, Python 3.12 or 3.13)
+## Application Screenshots
 
-Python 3.13.7 was used for the recorded Windows live investigation.
+### 1. Transaction Investigation Dashboard
+
+Explore transactions, ML risk scores, historical account and
+device relationships, and model sensitivity analysis.
+
+![Investigation Dashboard](screenshots/s1.png)
+
+### 2. Graph-Augmented Policy Retrieval
+
+Retrieve relevant fictional policy documents and inspect
+the evidence supporting an investigation report.
+
+![Policy Retrieval](screenshots/s2.png)
+
+### 3. Live Multi-Agent Investigation
+
+Risk, graph, and policy specialists use dedicated tools to
+inspect transaction evidence. A synthesis stage selects
+validated claims for the final report.
+
+![Multi-Agent Investigation](screenshots/s3.png)
+
+### 4. Experiment Results
+
+Compare ML models, retrieval strategies, temporal graph
+consistency, and single-agent versus multi-agent performance.
+
+![Evaluation Results](screenshots/s4.png)
+
+## Experimental Results
+
+All experiments use synthetic transaction data.
+
+### Machine Learning Evaluation
+
+The dataset contains 12,000 transactions generated with seed 42
+and evaluated using chronological splits.
+
+| Dataset Split | Percentage |
+|---|---:|
+| Training | 60% |
+| Validation | 20% |
+| Testing | 20% |
+
+The final enhanced Random Forest configuration was selected
+using validation average precision, with its classification
+threshold tuned using validation F1.
+
+| Metric | Held-Out Test Result |
+|---|---:|
+| ROC-AUC | 0.787 |
+| Average Precision | 0.170 |
+| Precision | 0.263 |
+| Recall | 0.198 |
+| F1 Score | 0.226 |
+
+The model provides a risk signal for investigation rather than
+a definitive fraud verdict.
+
+### Retrieval Evaluation
+
+Retrieval performance was evaluated using 30 curated
+policy-related queries.
+
+| Retrieval Method | Recall@2 |
+|---|---:|
+| Lexical | 86.7% |
+| Semantic | 100% |
+| Hybrid | 100% |
+
+The default semantic retrieval method uses Latent Semantic
+Analysis (LSA) and domain-specific concepts.
+
+An optional neural embedding-based retrieval branch is
+available but has not been experimentally evaluated.
+
+### Knowledge Graph Evaluation
+
+| Metric | Result |
+|---|---:|
+| Held-out cases evaluated | 80 |
+| Temporal graph consistency | 100% |
+| Case policy target coverage — lexical | 98.75% |
+| Case policy target coverage — hybrid | 98.75% |
+| Case policy target coverage — graph | 98.75% |
+
+The transaction graph uses historical information available
+as of the investigated event to avoid future-data leakage.
+
+### Live LLM: Single-Agent vs Multi-Agent
+
+Model: `openai/gpt-oss-20b`
+
+Evaluation performed on three synthetic held-out cases.
+
+| Metric | Single-Agent | Multi-Agent |
+|---|---:|---:|
+| Successful investigations | 3/3 | 3/3 |
+| Validated evidence selections | 3/3 | 3/3 |
+| Required tool coverage | 100% | 100% |
+| Citation-ID coverage | 100% | 100% |
+| Average token usage | 3,292 | 4,367 |
+| Average elapsed time | 77.73 s | 146.84 s |
+| Rate-limited attempts | 0 | 0 |
+
+**Key finding:** The single-agent approach consumed approximately
+24.6% fewer tokens while achieving the same measured tool and
+citation-ID coverage in this small experiment.
+
+Multi-agent orchestration provides separate specialist stages
+and explicit investigation responsibilities, but it did not
+demonstrate a measurable coverage improvement in this sample.
+
+Elapsed times include intentional request pacing and are not
+pure model inference latency.
+
+The three-case benchmark demonstrates operational success,
+not generalizable LLM accuracy or factual entailment.
+
+See [RESULTS.md](RESULTS.md) for further experiment details.
+
+## Technology Stack
+
+| Category | Technologies |
+|---|---|
+| Programming | Python, JavaScript |
+| Machine Learning | scikit-learn, NumPy, Pandas |
+| Agentic AI | LangGraph, LangChain |
+| Large Language Model | Groq API, GPT-OSS-20B |
+| Retrieval | TF-IDF, LSA, Hybrid RAG, Graph-Augmented Retrieval |
+| Knowledge Graphs | NetworkX |
+| Database | SQLite |
+| Backend | FastAPI, Uvicorn |
+| Frontend | HTML, CSS, JavaScript |
+| Testing | pytest, Playwright smoke-test scripts |
+| Deployment | Render, Docker configuration |
+| Version Control | Git, GitHub |
+
+## Local Installation
+
+### 1. Clone the repository
+
+```bash
+git clone https://github.com/meghzz10725/multi-agent-fraud-investigation.git
+
+cd multi-agent-fraud-investigation
+```
+
+### 2. Create a virtual environment
+
+Python 3.12 or 3.13 is recommended.
+
+Windows:
 
 ```powershell
 py -3.13 -m venv .venv
-.\.venv\Scripts\python.exe -m pip install -r requirements-llm.txt
-.\.venv\Scripts\python.exe run_demo.py
+
+.\.venv\Scripts\Activate.ps1
 ```
 
-Open http://127.0.0.1:8000 (dashboard) or http://127.0.0.1:8000/docs (API). No API key is necessary for the offline demo. If Python 3.12 is installed instead, use `py -3.12`. On Linux/macOS, use `python3 -m venv .venv` and `.venv/bin/python`.
+Linux/macOS:
 
-To reproduce the offline experiments explicitly (with the server stopped):
+```bash
+python3 -m venv .venv
 
-```powershell
-.\.venv\Scripts\python.exe -m fraudlens prepare --n 12000 --seed 42
-.\.venv\Scripts\python.exe -m fraudlens evaluate --n 80 --seed 42
-.\.venv\Scripts\python.exe -m pytest -q
-.\.venv\Scripts\python.exe -m uvicorn fraudlens.api:app --host 127.0.0.1 --port 8000
+source .venv/bin/activate
 ```
 
-Preparation regenerates the local model/data; it should not be run during an unfinished live benchmark. Never load an untrusted joblib/pickle.
+### 3. Install dependencies
 
-## Demo walkthrough
+```bash
+pip install -r requirements-llm.txt
+```
 
-1. Search for transaction **T005000** and run an investigation. Inspect the model score, review threshold, graph, sensitivity analysis and policy evidence.
-2. Change retrieval strategy and compare the retrieved policies and explicit evidence paths.
-3. Compare deterministic offline single/multi controllers, which share the same read-only tools.
-4. Optionally run a configured live LLM investigation, inspect specialist statuses and the grounded report, and expand the raw audit.
-5. Export the report as JSON. Explore model/retrieval comparisons and previously saved live benchmarks on the Experiments page.
+### 4. Run the application
 
-See [example_live_report.json](results/example_live_report.json) for the verified dashboard export from T005000.
+```bash
+python run_demo.py
+```
 
-## Optional live LLM investigation
+Open:
 
-Install requirements-llm.txt. Set `GROQ_API_KEY` securely in your local environment and choose a tool-capable model available to your account. Never commit or publish keys. The recorded model was `openai/gpt-oss-20b`.
+- Dashboard: http://127.0.0.1:8000
+- API documentation: http://127.0.0.1:8000/docs
+
+The offline investigation workflow does not require an API key.
+
+## Optional Live LLM Investigation
+
+Set your own Groq API key as a secure environment variable.
+
+Windows PowerShell:
 
 ```powershell
+$env:GROQ_API_KEY="YOUR_GROQ_API_KEY"
 $env:FRAUDLENS_LLM_MODEL="openai/gpt-oss-20b"
-.\.venv\Scripts\python.exe -m fraudlens investigate T005000 --llm-model $env:FRAUDLENS_LLM_MODEL --multi-agent
-.\.venv\Scripts\python.exe -m fraudlens evaluate-llm --llm-model $env:FRAUDLENS_LLM_MODEL --n 3
 ```
 
-The live benchmark makes paid or quota-limited provider calls. The 21-second pacing means a three-case benchmark can take around 11 minutes. Checkpoint: `artifacts/llm_metrics_paced.json`. If stopped by a quota limit, wait for the relevant reset and resume with identical settings:
+For a command-line multi-agent investigation:
 
 ```powershell
-.\.venv\Scripts\python.exe -m fraudlens evaluate-llm --llm-model $env:FRAUDLENS_LLM_MODEL --n 3 --resume
+python -m fraudlens investigate T005000 --llm-model $env:FRAUDLENS_LLM_MODEL --multi-agent
 ```
 
-Completed investigations are not repeated; a partially completed investigation may repeat some calls. Checkpoint validation requires unchanged case IDs, model, inputs, and selected source code. To enable live HTTP locally, set `$env:FRAUDLENS_ENABLE_LLM_HTTP="1"` before launching uvicorn on 127.0.0.1. Keep the unauthenticated live endpoint disabled on any public deployment.
+To enable live investigations through the local dashboard:
 
-## Evaluation summary
-
-| Experiment | Measured result |
-|---|---|
-| Synthetic dataset | 12,000 transactions; chronological 60/20/20 |
-| Selected enhanced random forest | AP 0.1703; ROC-AUC 0.7872; precision 0.2632; recall 0.1980 (reference run) |
-| Retrieval sanity benchmark | Recall@2: lexical 86.7%; semantic/hybrid 100% across 30 curated queries |
-| Temporal graph consistency | 80/80 sampled held-out cases |
-| Live single-agent and multi-agent | 3/3 valid grounded selections each; 100% required tool and citation-ID coverage |
-| Live token usage | 3,292 vs 4,367 mean tokens; single-agent consumed 24.6% fewer tokens in this sample |
-| Automated tests | 32 passed in development environment (including simulated provider tests) |
-
-The live comparison covers only three synthetic held-out cases. It demonstrates operational evidence-selection success, not 100% fraud accuracy or independently verified factual entailment. Multi-agent mode returned no measured coverage improvement and consumed more tokens. Elapsed times include deliberate pacing. See [RESULTS.md](RESULTS.md) and [BLUEPRINT.md](BLUEPRINT.md).
-
-## Repository layout
-
-```text
-fraudlens/     Data, ML, graph/retrieval, workflows, agents, provider, API, evaluation
-policies/      Fictional policy documents and curated evaluation queries
-web/           Analyst dashboard
-tests/         Automated tests, including simulated provider behavior
-scripts/       Optional Playwright smoke tests
-results/       Reference experiment artifacts and verified synthetic live export
-artifacts/     Generated local files (excluded from version control)
-.github/       CI configuration
-Dockerfile    Offline demo container definition
+```powershell
+$env:FRAUDLENS_ENABLE_LLM_HTTP="1"
+$env:FRAUDLENS_DEMO_ACCESS_TOKEN=(python -c "import secrets; print(secrets.token_urlsafe(32))")
 ```
 
-## Browser checks and optional neural retrieval
+Keep the generated access code private. It is required by the
+server to authorize live LLM requests.
 
-Install Playwright and Chromium separately, start uvicorn on port 8765 and run `python scripts/browser_smoke.py` and `python scripts/browser_live_smoke.py`. The latter uses mocked provider responses and no quota. Updated v2.3 browser automation was blocked by a missing development Chromium binary; the actual Windows browser investigation, benchmark display and export were verified manually.
+Start the application from the same terminal:
 
-An optional sentence-transformers branch can use a trusted local embedding model via `FRAUDLENS_EMBEDDING_MODEL` after installing requirements-embeddings.txt. This branch was not evaluated. The default reproducible semantic retrieval uses LSA/domain concepts, not a pretrained neural encoder.
+```bash
+python run_demo.py
+```
 
-## Deployment and limitations
+Never commit API keys or private access codes to version control.
 
-The Dockerfile defines an offline demo image. Build/run instructions:
+## Reproducing Experiments
+
+Prepare the synthetic dataset and train the models:
+
+```bash
+python -m fraudlens prepare --n 12000 --seed 42
+```
+
+Run offline evaluation:
+
+```bash
+python -m fraudlens evaluate --n 80 --seed 42
+```
+
+Run the live LLM benchmark:
+
+```powershell
+python -m fraudlens evaluate-llm --llm-model $env:FRAUDLENS_LLM_MODEL --n 3
+```
+
+Live experiments require a configured provider account and
+available quota. Request pacing means they may take several minutes.
+
+Interrupted live benchmarks can be resumed using the same
+configuration and the `--resume` option.
+
+## Testing
+
+```bash
+python -m pytest -v
+```
+
+The development environment recorded **33 passing automated tests**,
+including tests for:
+
+- Synthetic dataset reproducibility.
+- Temporal graph consistency and future-data exclusion.
+- Retrieval functionality.
+- Model feature leakage prevention.
+- Tool calling and bounded execution.
+- Evidence validation and citation normalization.
+- Truncated or invalid LLM output handling.
+- Provider rate-limit handling.
+- FastAPI endpoints.
+- Private access code validation.
+- Concurrent live investigation protection.
+
+Live LLM investigation was also manually verified on the
+deployed Render application. Some provider tests use simulated
+responses, and the latest automated browser checks could not
+be completed because the development Chromium binary was missing.
+
+## Deployment
+
+The application is deployed using Render and FastAPI.
+
+A Dockerfile is also included for containerized deployment
+of the offline demonstration.
+
 ```bash
 docker build -t multi-agent-fraud-investigation .
+
 docker run --rm -p 127.0.0.1:8000:8000 multi-agent-fraud-investigation
 ```
-Docker build and remote CI are not yet verified. Do not enable unauthenticated live inference publicly. Saved live metrics must be copied into the deployment artifacts directory if displaying them in a public demo; the default image provides offline reports.
 
-The data, policy content and labels are synthetic. Graph association is not proof of fraud. Risk sensitivity is not causal, and model scores are not calibrated real-world fraud probabilities. Graph-augmented retrieval did not outperform lexical/hybrid case-policy coverage on the internal sample. Production adoption would require independent analyst labels, representative authorized data, calibration, fairness/privacy review, monitoring, authentication and stronger security controls.
+The Docker deployment configuration is provided, but the
+container build has not been independently verified.
 
-**Author:** Meghana R. — independent portfolio research project.
+Live inference uses server-side environment variables,
+private access-code validation, request pacing, and
+process-local concurrency protection.
+
+## Repository Structure
+
+```text
+multi-agent-fraud-investigation/
+│
+├── fraudlens/       # ML, graph, retrieval, agents and API
+├── policies/        # Fictional policies and evaluation queries
+├── web/             # Analyst dashboard
+├── tests/           # Automated tests
+├── scripts/         # Browser smoke-test scripts
+├── results/         # Reference experiment results
+├── screenshots/     # Application screenshots
+├── .github/         # CI configuration
+├── Dockerfile
+├── requirements.txt
+├── requirements-llm.txt
+├── requirements-embeddings.txt
+├── run_demo.py
+├── BLUEPRINT.md
+├── RESULTS.md
+└── README.md
+```
+
+## Limitations and Future Work
+
+This project is an independent research prototype, not a
+production fraud detection platform.
+
+- Transactions, labels, and policy documents are synthetic.
+- Model scores are not calibrated real-world fraud probabilities.
+- Graph associations do not establish fraudulent activity.
+- Citation-ID coverage does not independently establish factual
+  correctness.
+- The live LLM evaluation contains only three held-out cases.
+- The private access code is demo protection rather than
+  production-grade authentication.
+- No payment is authorized, declined, or blocked by the system.
+
+Future work could include evaluation on authorized real-world
+datasets, independent analyst annotations, probability
+calibration, neural retrieval benchmarks, production security,
+and additional cloud deployment experiments.
+
+## Author
+
+**Meghana R**
+
+B.E. Artificial Intelligence and Data Science
+
+RNS Institute of Technology, Bengaluru
+
+- [GitHub](https://github.com/meghzz10725)
+- [LinkedIn](https://www.linkedin.com/in/meghana-r-79a701291/)
+
+---
+
+Independent AI/ML portfolio research project.
+Not affiliated with PayPal or any other financial institution.
