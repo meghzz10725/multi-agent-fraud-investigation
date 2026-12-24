@@ -1,0 +1,358 @@
+{
+  "tx_id": "T005000",
+  "transaction": {
+    "tx_id": "T005000",
+    "seq": 5000,
+    "account_id": "A0214",
+    "merchant_id": "M030",
+    "device_id": "D0214",
+    "amount": 202.0,
+    "account_age_days": 340,
+    "prior_tx_count": 8,
+    "prior_mean_amount": 102.92,
+    "device_prior_accounts": 0,
+    "merchant_prior_count": 60,
+    "hour_sin": -0.8660254037844386,
+    "hour_cos": 0.5000000000000001,
+    "device_new_to_account": 0,
+    "log_amount_ratio": 0.6695700787779142,
+    "log_amount": 5.313189629974387
+  },
+  "risk": {
+    "id": "E-RISK",
+    "score": 0.06379089424856015,
+    "threshold": 0.2522876834431187,
+    "model": "forest_enhanced",
+    "review_flag": false,
+    "sensitivity": [
+      {
+        "feature": "prior_mean_amount",
+        "score_delta": -0.020556574398138017,
+        "observed": 102.92,
+        "reference": 67.63
+      },
+      {
+        "feature": "account_age_days",
+        "score_delta": 0.014179696730048388,
+        "observed": 340.0,
+        "reference": 747.0
+      },
+      {
+        "feature": "hour_sin",
+        "score_delta": 0.01157539967423532,
+        "observed": -0.8660254037844386,
+        "reference": 0.0
+      }
+    ],
+    "note": "Synthetic model score, not calibrated real-world probability. Sensitivity is non-causal; replacing correlated features may be unrealistic."
+  },
+  "graph": {
+    "id": "E-GRAPH",
+    "prior_linked_accounts": [],
+    "prior_linked_account_count": 0,
+    "nodes": 20,
+    "edges": 27,
+    "paths": [],
+    "view": {
+      "nodes": [
+        {
+          "id": "A0214",
+          "kind": "account_id"
+        },
+        {
+          "id": "D0214",
+          "kind": "device_id"
+        },
+        {
+          "id": "D0525",
+          "kind": "device_id"
+        },
+        {
+          "id": "M004",
+          "kind": "merchant_id"
+        },
+        {
+          "id": "M010",
+          "kind": "merchant_id"
+        },
+        {
+          "id": "M030",
+          "kind": "merchant_id"
+        },
+        {
+          "id": "M039",
+          "kind": "merchant_id"
+        },
+        {
+          "id": "M048",
+          "kind": "merchant_id"
+        },
+        {
+          "id": "M053",
+          "kind": "merchant_id"
+        },
+        {
+          "id": "M058",
+          "kind": "merchant_id"
+        },
+        {
+          "id": "M072",
+          "kind": "merchant_id"
+        },
+        {
+          "id": "T000132",
+          "kind": "transaction",
+          "seq": 132
+        },
+        {
+          "id": "T000587",
+          "kind": "transaction",
+          "seq": 587
+        },
+        {
+          "id": "T002145",
+          "kind": "transaction",
+          "seq": 2145
+        },
+        {
+          "id": "T002238",
+          "kind": "transaction",
+          "seq": 2238
+        },
+        {
+          "id": "T002479",
+          "kind": "transaction",
+          "seq": 2479
+        },
+        {
+          "id": "T003280",
+          "kind": "transaction",
+          "seq": 3280
+        },
+        {
+          "id": "T003688",
+          "kind": "transaction",
+          "seq": 3688
+        },
+        {
+          "id": "T003865",
+          "kind": "transaction",
+          "seq": 3865
+        },
+        {
+          "id": "T005000",
+          "kind": "transaction",
+          "seq": 5000
+        }
+      ],
+      "edges": [
+        {
+          "source": "A0214",
+          "target": "T000587",
+          "relation": "account_id"
+        },
+        {
+          "source": "A0214",
+          "target": "T002145",
+          "relation": "account_id"
+        },
+        {
+          "source": "A0214",
+          "target": "T002238",
+          "relation": "account_id"
+        },
+        {
+          "source": "A0214",
+          "target": "T002479",
+          "relation": "account_id"
+        },
+        {
+          "source": "A0214",
+          "target": "T003280",
+          "relation": "account_id"
+        },
+        {
+          "source": "A0214",
+          "target": "T003688",
+          "relation": "account_id"
+        },
+        {
+          "source": "A0214",
+          "target": "T003865",
+          "relation": "account_id"
+        },
+        {
+          "source": "A0214",
+          "target": "T005000",
+          "relation": "account_id"
+        },
+        {
+          "source": "D0214",
+          "target": "T002145",
+          "relation": "device_id"
+        },
+        {
+          "source": "D0214",
+          "target": "T002238",
+          "relation": "device_id"
+        },
+        {
+          "source": "D0214",
+          "target": "T002479",
+          "relation": "device_id"
+        },
+        {
+          "source": "D0214",
+          "target": "T003280",
+          "relation": "device_id"
+        },
+        {
+          "source": "D0214",
+          "target": "T003688",
+          "relation": "device_id"
+        },
+        {
+          "source": "D0214",
+          "target": "T003865",
+          "relation": "device_id"
+        },
+        {
+          "source": "D0214",
+          "target": "T005000",
+          "relation": "device_id"
+        },
+        {
+          "source": "M030",
+          "target": "T005000",
+          "relation": "merchant_id"
+        },
+        {
+          "source": "T000132",
+          "target": "A0214",
+          "relation": "account_id"
+        },
+        {
+          "source": "T000132",
+          "target": "D0525",
+          "relation": "device_id"
+        },
+        {
+          "source": "T000132",
+          "target": "M010",
+          "relation": "merchant_id"
+        },
+        {
+          "source": "T000587",
+          "target": "D0214",
+          "relation": "device_id"
+        },
+        {
+          "source": "T000587",
+          "target": "M072",
+          "relation": "merchant_id"
+        },
+        {
+          "source": "T002145",
+          "target": "M053",
+          "relation": "merchant_id"
+        },
+        {
+          "source": "T002238",
+          "target": "M004",
+          "relation": "merchant_id"
+        },
+        {
+          "source": "T002479",
+          "target": "M039",
+          "relation": "merchant_id"
+        },
+        {
+          "source": "T003280",
+          "target": "M030",
+          "relation": "merchant_id"
+        },
+        {
+          "source": "T003688",
+          "target": "M048",
+          "relation": "merchant_id"
+        },
+        {
+          "source": "T003865",
+          "target": "M058",
+          "relation": "merchant_id"
+        }
+      ]
+    },
+    "note": "As-of transaction subgraph; linkage is not proof of fraud."
+  },
+  "policies": [
+    {
+      "id": "P03",
+      "title": "Human review and uncertainty",
+      "concepts": [
+        "review",
+        "uncertainty"
+      ],
+      "text": "A model score is an investigation signal, not a verdict. Escalate uncertain or flagged cases for human review. Document evidence and limitations; never automatically block a payment in this demo.",
+      "similarity": 0.7247402246904833,
+      "method": "graph",
+      "evidence_paths": [
+        [
+          "E-RISK",
+          "review",
+          "P03"
+        ]
+      ]
+    },
+    {
+      "id": "P01",
+      "title": "Unusual payment amount",
+      "concepts": [
+        "amount",
+        "history"
+      ],
+      "text": "For an unusual payment amount relative to account history, review prior payment amounts and supporting records. Request human verification; do not infer fraud from amount alone.",
+      "similarity": 0.5683024240827331,
+      "method": "graph",
+      "evidence_paths": [
+        [
+          "E-RISK",
+          "amount",
+          "P01"
+        ]
+      ]
+    },
+    {
+      "id": "P09",
+      "title": "Investigation audit trail",
+      "concepts": [
+        "audit",
+        "review"
+      ],
+      "text": "Record the transaction identifier, evidence identifiers, model version, retrieval method and review rationale. Clearly distinguish observation from inference.",
+      "similarity": 0.3020784573915563,
+      "method": "graph",
+      "evidence_paths": [
+        [
+          "E-RISK",
+          "review",
+          "P09"
+        ]
+      ]
+    }
+  ],
+  "recommendation": "routine_human_review",
+  "limitations": [
+    "Synthetic data only; no real fraud verdict.",
+    "Graph links and model scores are not proof; policy excerpts are fictional."
+  ],
+  "retrieval_mode": "graph",
+  "evidence_ids": [
+    "E-RISK",
+    "E-GRAPH",
+    "P03",
+    "P01",
+    "P09"
+  ],
+  "evidence_schema_valid": true
+}

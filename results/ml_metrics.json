@@ -1,0 +1,283 @@
+{
+  "seed": 42,
+  "n": 12000,
+  "train_n": 7200,
+  "validation_n": 2400,
+  "test_n": 2400,
+  "test_prevalence": 0.042083333333333334,
+  "models": {
+    "logistic_base": {
+      "threshold": 0.08625910611213371,
+      "features": [
+        "amount",
+        "account_age_days",
+        "prior_tx_count",
+        "prior_mean_amount",
+        "device_prior_accounts",
+        "merchant_prior_count",
+        "hour_sin",
+        "hour_cos"
+      ],
+      "validation": {
+        "average_precision": 0.16253160497509037,
+        "roc_auc": 0.8013258677525692,
+        "precision": 0.16517857142857142,
+        "recall": 0.6851851851851852,
+        "f1": 0.26618705035971224,
+        "brier": 0.042678221604851775,
+        "confusion_matrix": [
+          [
+            1918,
+            374
+          ],
+          [
+            34,
+            74
+          ]
+        ]
+      },
+      "test": {
+        "average_precision": 0.13314078629939807,
+        "roc_auc": 0.7773504623189592,
+        "precision": 0.13725490196078433,
+        "recall": 0.6237623762376238,
+        "f1": 0.225,
+        "brier": 0.05051086241671598,
+        "confusion_matrix": [
+          [
+            1903,
+            396
+          ],
+          [
+            38,
+            63
+          ]
+        ]
+      }
+    },
+    "forest_base": {
+      "threshold": 0.15821654463901058,
+      "features": [
+        "amount",
+        "account_age_days",
+        "prior_tx_count",
+        "prior_mean_amount",
+        "device_prior_accounts",
+        "merchant_prior_count",
+        "hour_sin",
+        "hour_cos"
+      ],
+      "validation": {
+        "average_precision": 0.25184147415833713,
+        "roc_auc": 0.7826093982289445,
+        "precision": 0.27607361963190186,
+        "recall": 0.4166666666666667,
+        "f1": 0.33210332103321033,
+        "brier": 0.040176369613532104,
+        "confusion_matrix": [
+          [
+            2174,
+            118
+          ],
+          [
+            63,
+            45
+          ]
+        ]
+      },
+      "test": {
+        "average_precision": 0.16462576880780597,
+        "roc_auc": 0.793612375591626,
+        "precision": 0.1921182266009852,
+        "recall": 0.38613861386138615,
+        "f1": 0.2565789473684211,
+        "brier": 0.04041497037194394,
+        "confusion_matrix": [
+          [
+            2135,
+            164
+          ],
+          [
+            62,
+            39
+          ]
+        ]
+      }
+    },
+    "logistic_enhanced": {
+      "threshold": 0.21838109229593072,
+      "features": [
+        "amount",
+        "account_age_days",
+        "prior_tx_count",
+        "prior_mean_amount",
+        "device_prior_accounts",
+        "merchant_prior_count",
+        "hour_sin",
+        "hour_cos",
+        "device_new_to_account",
+        "log_amount_ratio",
+        "log_amount"
+      ],
+      "validation": {
+        "average_precision": 0.22305264156080543,
+        "roc_auc": 0.8307963286148278,
+        "precision": 0.24880382775119617,
+        "recall": 0.48148148148148145,
+        "f1": 0.3280757097791798,
+        "brier": 0.03923152883561503,
+        "confusion_matrix": [
+          [
+            2135,
+            157
+          ],
+          [
+            56,
+            52
+          ]
+        ]
+      },
+      "test": {
+        "average_precision": 0.17146331663190134,
+        "roc_auc": 0.7945253855529093,
+        "precision": 0.16226415094339622,
+        "recall": 0.42574257425742573,
+        "f1": 0.23497267759562843,
+        "brier": 0.043705541934324056,
+        "confusion_matrix": [
+          [
+            2077,
+            222
+          ],
+          [
+            58,
+            43
+          ]
+        ]
+      }
+    },
+    "forest_enhanced": {
+      "threshold": 0.2522876834431187,
+      "features": [
+        "amount",
+        "account_age_days",
+        "prior_tx_count",
+        "prior_mean_amount",
+        "device_prior_accounts",
+        "merchant_prior_count",
+        "hour_sin",
+        "hour_cos",
+        "device_new_to_account",
+        "log_amount_ratio",
+        "log_amount"
+      ],
+      "validation": {
+        "average_precision": 0.28435509123569064,
+        "roc_auc": 0.8030670286342187,
+        "precision": 0.4117647058823529,
+        "recall": 0.32407407407407407,
+        "f1": 0.3626943005181347,
+        "brier": 0.0381022540711293,
+        "confusion_matrix": [
+          [
+            2242,
+            50
+          ],
+          [
+            73,
+            35
+          ]
+        ]
+      },
+      "test": {
+        "average_precision": 0.1702550740651378,
+        "roc_auc": 0.7872083859103614,
+        "precision": 0.2631578947368421,
+        "recall": 0.19801980198019803,
+        "f1": 0.22598870056497175,
+        "brier": 0.038563535150977796,
+        "confusion_matrix": [
+          [
+            2243,
+            56
+          ],
+          [
+            81,
+            20
+          ]
+        ]
+      }
+    },
+    "boosted_enhanced": {
+      "threshold": 0.13276462630942784,
+      "features": [
+        "amount",
+        "account_age_days",
+        "prior_tx_count",
+        "prior_mean_amount",
+        "device_prior_accounts",
+        "merchant_prior_count",
+        "hour_sin",
+        "hour_cos",
+        "device_new_to_account",
+        "log_amount_ratio",
+        "log_amount"
+      ],
+      "validation": {
+        "average_precision": 0.23789274743795744,
+        "roc_auc": 0.7973870467325964,
+        "precision": 0.2962962962962963,
+        "recall": 0.37037037037037035,
+        "f1": 0.3292181069958848,
+        "brier": 0.03854412954949013,
+        "confusion_matrix": [
+          [
+            2197,
+            95
+          ],
+          [
+            68,
+            40
+          ]
+        ]
+      },
+      "test": {
+        "average_precision": 0.1536800413930388,
+        "roc_auc": 0.7719068557573461,
+        "precision": 0.20915032679738563,
+        "recall": 0.31683168316831684,
+        "f1": 0.25196850393700787,
+        "brier": 0.03857301621181203,
+        "confusion_matrix": [
+          [
+            2178,
+            121
+          ],
+          [
+            69,
+            32
+          ]
+        ]
+      }
+    }
+  },
+  "selected": "forest_enhanced",
+  "constant_baseline_test": {
+    "average_precision": 0.042083333333333334,
+    "roc_auc": 0.5,
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1": 0.0,
+    "brier": 0.04032083333333334,
+    "confusion_matrix": [
+      [
+        2299,
+        0
+      ],
+      [
+        101,
+        0
+      ]
+    ]
+  }
+}

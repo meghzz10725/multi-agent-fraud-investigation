@@ -1,0 +1,1 @@
+Browser smoke passed: initial report, graph, export, queue search, selection, retrieval change, error handling, benchmarks, mobile layout, no JS errors.

@@ -1,0 +1,781 @@
+{
+  "tx_id": "T005000",
+  "transaction": {
+    "tx_id": "T005000",
+    "seq": 5000,
+    "account_id": "A0214",
+    "merchant_id": "M030",
+    "device_id": "D0214",
+    "amount": 202,
+    "account_age_days": 340,
+    "prior_tx_count": 8,
+    "prior_mean_amount": 102.92,
+    "device_prior_accounts": 0,
+    "merchant_prior_count": 60,
+    "hour_sin": -0.8660254037844386,
+    "hour_cos": 0.5000000000000001,
+    "device_new_to_account": 0,
+    "log_amount_ratio": 0.6695700787779142,
+    "log_amount": 5.313189629974387
+  },
+  "risk": {
+    "id": "E-RISK",
+    "score": 0.06379089424856015,
+    "threshold": 0.2522876834431187,
+    "model": "forest_enhanced",
+    "review_flag": false,
+    "sensitivity": [
+      {
+        "feature": "prior_mean_amount",
+        "score_delta": -0.020556574398138017,
+        "observed": 102.92,
+        "reference": 67.63
+      },
+      {
+        "feature": "account_age_days",
+        "score_delta": 0.014179696730048388,
+        "observed": 340,
+        "reference": 747
+      },
+      {
+        "feature": "hour_sin",
+        "score_delta": 0.01157539967423532,
+        "observed": -0.8660254037844386,
+        "reference": 0
+      }
+    ],
+    "note": "Synthetic model score, not calibrated real-world probability. Sensitivity is non-causal; replacing correlated features may be unrealistic."
+  },
+  "graph": {
+    "id": "E-GRAPH",
+    "prior_linked_accounts": [],
+    "prior_linked_account_count": 0,
+    "nodes": 20,
+    "edges": 27,
+    "paths": [],
+    "view": {
+      "nodes": [
+        {
+          "id": "A0214",
+          "kind": "account_id"
+        },
+        {
+          "id": "D0214",
+          "kind": "device_id"
+        },
+        {
+          "id": "D0525",
+          "kind": "device_id"
+        },
+        {
+          "id": "M004",
+          "kind": "merchant_id"
+        },
+        {
+          "id": "M010",
+          "kind": "merchant_id"
+        },
+        {
+          "id": "M030",
+          "kind": "merchant_id"
+        },
+        {
+          "id": "M039",
+          "kind": "merchant_id"
+        },
+        {
+          "id": "M048",
+          "kind": "merchant_id"
+        },
+        {
+          "id": "M053",
+          "kind": "merchant_id"
+        },
+        {
+          "id": "M058",
+          "kind": "merchant_id"
+        },
+        {
+          "id": "M072",
+          "kind": "merchant_id"
+        },
+        {
+          "id": "T000132",
+          "kind": "transaction",
+          "seq": 132
+        },
+        {
+          "id": "T000587",
+          "kind": "transaction",
+          "seq": 587
+        },
+        {
+          "id": "T002145",
+          "kind": "transaction",
+          "seq": 2145
+        },
+        {
+          "id": "T002238",
+          "kind": "transaction",
+          "seq": 2238
+        },
+        {
+          "id": "T002479",
+          "kind": "transaction",
+          "seq": 2479
+        },
+        {
+          "id": "T003280",
+          "kind": "transaction",
+          "seq": 3280
+        },
+        {
+          "id": "T003688",
+          "kind": "transaction",
+          "seq": 3688
+        },
+        {
+          "id": "T003865",
+          "kind": "transaction",
+          "seq": 3865
+        },
+        {
+          "id": "T005000",
+          "kind": "transaction",
+          "seq": 5000
+        }
+      ],
+      "edges": [
+        {
+          "source": "A0214",
+          "target": "T000587",
+          "relation": "account_id"
+        },
+        {
+          "source": "A0214",
+          "target": "T002145",
+          "relation": "account_id"
+        },
+        {
+          "source": "A0214",
+          "target": "T002238",
+          "relation": "account_id"
+        },
+        {
+          "source": "A0214",
+          "target": "T002479",
+          "relation": "account_id"
+        },
+        {
+          "source": "A0214",
+          "target": "T003280",
+          "relation": "account_id"
+        },
+        {
+          "source": "A0214",
+          "target": "T003688",
+          "relation": "account_id"
+        },
+        {
+          "source": "A0214",
+          "target": "T003865",
+          "relation": "account_id"
+        },
+        {
+          "source": "A0214",
+          "target": "T005000",
+          "relation": "account_id"
+        },
+        {
+          "source": "D0214",
+          "target": "T002145",
+          "relation": "device_id"
+        },
+        {
+          "source": "D0214",
+          "target": "T002238",
+          "relation": "device_id"
+        },
+        {
+          "source": "D0214",
+          "target": "T002479",
+          "relation": "device_id"
+        },
+        {
+          "source": "D0214",
+          "target": "T003280",
+          "relation": "device_id"
+        },
+        {
+          "source": "D0214",
+          "target": "T003688",
+          "relation": "device_id"
+        },
+        {
+          "source": "D0214",
+          "target": "T003865",
+          "relation": "device_id"
+        },
+        {
+          "source": "D0214",
+          "target": "T005000",
+          "relation": "device_id"
+        },
+        {
+          "source": "M030",
+          "target": "T005000",
+          "relation": "merchant_id"
+        },
+        {
+          "source": "T000132",
+          "target": "A0214",
+          "relation": "account_id"
+        },
+        {
+          "source": "T000132",
+          "target": "D0525",
+          "relation": "device_id"
+        },
+        {
+          "source": "T000132",
+          "target": "M010",
+          "relation": "merchant_id"
+        },
+        {
+          "source": "T000587",
+          "target": "D0214",
+          "relation": "device_id"
+        },
+        {
+          "source": "T000587",
+          "target": "M072",
+          "relation": "merchant_id"
+        },
+        {
+          "source": "T002145",
+          "target": "M053",
+          "relation": "merchant_id"
+        },
+        {
+          "source": "T002238",
+          "target": "M004",
+          "relation": "merchant_id"
+        },
+        {
+          "source": "T002479",
+          "target": "M039",
+          "relation": "merchant_id"
+        },
+        {
+          "source": "T003280",
+          "target": "M030",
+          "relation": "merchant_id"
+        },
+        {
+          "source": "T003688",
+          "target": "M048",
+          "relation": "merchant_id"
+        },
+        {
+          "source": "T003865",
+          "target": "M058",
+          "relation": "merchant_id"
+        }
+      ]
+    },
+    "note": "As-of transaction subgraph; linkage is not proof of fraud."
+  },
+  "policies": [
+    {
+      "id": "P03",
+      "title": "Human review and uncertainty",
+      "concepts": [
+        "review",
+        "uncertainty"
+      ],
+      "text": "A model score is an investigation signal, not a verdict. Escalate uncertain or flagged cases for human review. Document evidence and limitations; never automatically block a payment in this demo.",
+      "similarity": 0.724740224690483,
+      "method": "graph",
+      "evidence_paths": [
+        [
+          "E-RISK",
+          "review",
+          "P03"
+        ]
+      ]
+    },
+    {
+      "id": "P01",
+      "title": "Unusual payment amount",
+      "concepts": [
+        "amount",
+        "history"
+      ],
+      "text": "For an unusual payment amount relative to account history, review prior payment amounts and supporting records. Request human verification; do not infer fraud from amount alone.",
+      "similarity": 0.5683024240827331,
+      "method": "graph",
+      "evidence_paths": [
+        [
+          "E-RISK",
+          "amount",
+          "P01"
+        ]
+      ]
+    },
+    {
+      "id": "P09",
+      "title": "Investigation audit trail",
+      "concepts": [
+        "audit",
+        "review"
+      ],
+      "text": "Record the transaction identifier, evidence identifiers, model version, retrieval method and review rationale. Clearly distinguish observation from inference.",
+      "similarity": 0.30207845739155614,
+      "method": "graph",
+      "evidence_paths": [
+        [
+          "E-RISK",
+          "review",
+          "P09"
+        ]
+      ]
+    }
+  ],
+  "recommendation": "routine_human_review",
+  "limitations": [
+    "Synthetic data only; no real fraud verdict.",
+    "Graph links and model scores are not proof; policy excerpts are fictional."
+  ],
+  "retrieval_mode": "graph",
+  "evidence_ids": [
+    "E-RISK",
+    "E-GRAPH",
+    "P03",
+    "P01",
+    "P09"
+  ],
+  "evidence_schema_valid": true,
+  "investigator": {
+    "engine": "extractive_offline",
+    "mode": "multi",
+    "notes": [
+      {
+        "citation": "E-RISK",
+        "text": "Model score 0.064; review threshold 0.252. Not a real fraud probability."
+      },
+      {
+        "citation": "E-GRAPH",
+        "text": "0 other accounts linked to the device in past observations. Links are not proof."
+      },
+      {
+        "citations": [
+          "P03",
+          "P01",
+          "P09"
+        ],
+        "text": "A model score is an investigation signal, not a verdict. Escalate uncertain or flagged cases for human review. Document evidence and limitations; never automatically block a payment in this demo. For an unusual payment amount relative to account history, review prior payment amounts and supporting records. Request human verification; do not infer fraud from amount alone. Record the transaction identifier, evidence identifiers, model version, retrieval method and review rationale. Clearly distinguish observation from inference."
+      }
+    ],
+    "tool_calls": [
+      "risk",
+      "graph",
+      "policy"
+    ],
+    "tokens": null
+  },
+  "live_llm": {
+    "grounded_notes": [
+      {
+        "claim_id": "E-RISK:score",
+        "evidence_id": "E-RISK",
+        "text": "Model forest_enhanced scores this transaction 0.0638 against the review threshold 0.2523. This synthetic model score is not a calibrated real-world fraud probability."
+      },
+      {
+        "claim_id": "E-RISK:sensitivity1",
+        "evidence_id": "E-RISK",
+        "text": "Replacing prior_mean_amount from 102.9 to its training median 67.63 changes the computed score from 0.0638 to 0.0843; sensitivity is not causal attribution."
+      },
+      {
+        "claim_id": "E-RISK:sensitivity2",
+        "evidence_id": "E-RISK",
+        "text": "Replacing account_age_days from 340 to its training median 747 changes the computed score from 0.0638 to 0.0496; sensitivity is not causal attribution."
+      },
+      {
+        "claim_id": "E-RISK:sensitivity3",
+        "evidence_id": "E-RISK",
+        "text": "Replacing hour_sin from -0.866 to its training median 0 changes the computed score from 0.0638 to 0.0522; sensitivity is not causal attribution."
+      },
+      {
+        "claim_id": "E-GRAPH:counts",
+        "evidence_id": "E-GRAPH",
+        "text": "The as-of graph has 20 nodes and 27 edges. The current device is D0214."
+      },
+      {
+        "claim_id": "E-GRAPH:links",
+        "evidence_id": "E-GRAPH",
+        "text": "The current device has 0 other prior linked accounts in the available history. This is not proof that fraud is present or absent."
+      },
+      {
+        "claim_id": "E-GRAPH:view",
+        "evidence_id": "E-GRAPH",
+        "text": "The bounded displayed subgraph contains 20 nodes, including 2 distinct device node(s) (D0214, D0525). This does not imply all historical transactions use the current device."
+      },
+      {
+        "claim_id": "P03:policy",
+        "evidence_id": "P03",
+        "text": "Human review and uncertainty (fictional policy): A model score is an investigation signal, not a verdict. Escalate uncertain or flagged cases for human review. Document evidence and limitations; never automatically block a payment in this demo."
+      },
+      {
+        "claim_id": "P01:policy",
+        "evidence_id": "P01",
+        "text": "Unusual payment amount (fictional policy): For an unusual payment amount relative to account history, review prior payment amounts and supporting records. Request human verification; do not infer fraud from amount alone."
+      },
+      {
+        "claim_id": "P09:policy",
+        "evidence_id": "P09",
+        "text": "Investigation audit trail (fictional policy): Record the transaction identifier, evidence identifiers, model version, retrieval method and review rationale. Clearly distinguish observation from inference."
+      }
+    ],
+    "multi_agent_notes": {
+      "risk_note": {
+        "notes": [
+          {
+            "claim_id": "E-RISK:score",
+            "evidence_id": "E-RISK",
+            "text": "Model forest_enhanced scores this transaction 0.0638 against the review threshold 0.2523. This synthetic model score is not a calibrated real-world fraud probability."
+          },
+          {
+            "claim_id": "E-RISK:sensitivity1",
+            "evidence_id": "E-RISK",
+            "text": "Replacing prior_mean_amount from 102.9 to its training median 67.63 changes the computed score from 0.0638 to 0.0843; sensitivity is not causal attribution."
+          },
+          {
+            "claim_id": "E-RISK:sensitivity2",
+            "evidence_id": "E-RISK",
+            "text": "Replacing account_age_days from 340 to its training median 747 changes the computed score from 0.0638 to 0.0496; sensitivity is not causal attribution."
+          },
+          {
+            "claim_id": "E-RISK:sensitivity3",
+            "evidence_id": "E-RISK",
+            "text": "Replacing hour_sin from -0.866 to its training median 0 changes the computed score from 0.0638 to 0.0522; sensitivity is not causal attribution."
+          }
+        ],
+        "tool_calls": [
+          "read_risk"
+        ],
+        "token_usage": {
+          "input_tokens": 831,
+          "output_tokens": 341,
+          "total_tokens": 1172
+        },
+        "selection": {
+          "valid": true,
+          "reason": "accepted",
+          "finish_reason": "stop",
+          "claim_ids": [
+            "E-RISK:score",
+            "E-RISK:sensitivity1",
+            "E-RISK:sensitivity2",
+            "E-RISK:sensitivity3"
+          ]
+        },
+        "citation_check": {
+          "cited": [
+            "E-RISK"
+          ],
+          "unknown": [],
+          "missing": [],
+          "all_known": true,
+          "complete": true,
+          "note": "Identifier coverage only; not independent proof of factual correctness."
+        },
+        "raw_citation_check": {
+          "cited": [
+            "E-RISK"
+          ],
+          "unknown": [],
+          "missing": [],
+          "all_known": true,
+          "complete": true,
+          "note": "Identifier coverage only; not independent proof of factual correctness."
+        }
+      },
+      "graph_note": {
+        "notes": [
+          {
+            "claim_id": "E-GRAPH:counts",
+            "evidence_id": "E-GRAPH",
+            "text": "The as-of graph has 20 nodes and 27 edges. The current device is D0214."
+          },
+          {
+            "claim_id": "E-GRAPH:links",
+            "evidence_id": "E-GRAPH",
+            "text": "The current device has 0 other prior linked accounts in the available history. This is not proof that fraud is present or absent."
+          },
+          {
+            "claim_id": "E-GRAPH:view",
+            "evidence_id": "E-GRAPH",
+            "text": "The bounded displayed subgraph contains 20 nodes, including 2 distinct device node(s) (D0214, D0525). This does not imply all historical transactions use the current device."
+          }
+        ],
+        "tool_calls": [
+          "read_graph"
+        ],
+        "token_usage": {
+          "input_tokens": 733,
+          "output_tokens": 293,
+          "total_tokens": 1026
+        },
+        "selection": {
+          "valid": true,
+          "reason": "accepted",
+          "finish_reason": "stop",
+          "claim_ids": [
+            "E-GRAPH:counts",
+            "E-GRAPH:links",
+            "E-GRAPH:view"
+          ]
+        },
+        "citation_check": {
+          "cited": [
+            "E-GRAPH"
+          ],
+          "unknown": [],
+          "missing": [],
+          "all_known": true,
+          "complete": true,
+          "note": "Identifier coverage only; not independent proof of factual correctness."
+        },
+        "raw_citation_check": {
+          "cited": [
+            "E-GRAPH"
+          ],
+          "unknown": [],
+          "missing": [],
+          "all_known": true,
+          "complete": true,
+          "note": "Identifier coverage only; not independent proof of factual correctness."
+        }
+      },
+      "policy_note": {
+        "notes": [
+          {
+            "claim_id": "P03:policy",
+            "evidence_id": "P03",
+            "text": "Human review and uncertainty (fictional policy): A model score is an investigation signal, not a verdict. Escalate uncertain or flagged cases for human review. Document evidence and limitations; never automatically block a payment in this demo."
+          },
+          {
+            "claim_id": "P01:policy",
+            "evidence_id": "P01",
+            "text": "Unusual payment amount (fictional policy): For an unusual payment amount relative to account history, review prior payment amounts and supporting records. Request human verification; do not infer fraud from amount alone."
+          },
+          {
+            "claim_id": "P09:policy",
+            "evidence_id": "P09",
+            "text": "Investigation audit trail (fictional policy): Record the transaction identifier, evidence identifiers, model version, retrieval method and review rationale. Clearly distinguish observation from inference."
+          }
+        ],
+        "tool_calls": [
+          "read_policies"
+        ],
+        "token_usage": {
+          "input_tokens": 759,
+          "output_tokens": 233,
+          "total_tokens": 992
+        },
+        "selection": {
+          "valid": true,
+          "reason": "accepted",
+          "finish_reason": "stop",
+          "claim_ids": [
+            "P03:policy",
+            "P01:policy",
+            "P09:policy"
+          ]
+        },
+        "citation_check": {
+          "cited": [
+            "P01",
+            "P03",
+            "P09"
+          ],
+          "unknown": [],
+          "missing": [],
+          "all_known": true,
+          "complete": true,
+          "note": "Identifier coverage only; not independent proof of factual correctness."
+        },
+        "raw_citation_check": {
+          "cited": [
+            "P01",
+            "P03",
+            "P09"
+          ],
+          "unknown": [],
+          "missing": [],
+          "all_known": true,
+          "complete": true,
+          "note": "Identifier coverage only; not independent proof of factual correctness."
+        }
+      },
+      "summary": {
+        "notes": [
+          {
+            "claim_id": "E-RISK:score",
+            "evidence_id": "E-RISK",
+            "text": "Model forest_enhanced scores this transaction 0.0638 against the review threshold 0.2523. This synthetic model score is not a calibrated real-world fraud probability."
+          },
+          {
+            "claim_id": "E-RISK:sensitivity1",
+            "evidence_id": "E-RISK",
+            "text": "Replacing prior_mean_amount from 102.9 to its training median 67.63 changes the computed score from 0.0638 to 0.0843; sensitivity is not causal attribution."
+          },
+          {
+            "claim_id": "E-RISK:sensitivity2",
+            "evidence_id": "E-RISK",
+            "text": "Replacing account_age_days from 340 to its training median 747 changes the computed score from 0.0638 to 0.0496; sensitivity is not causal attribution."
+          },
+          {
+            "claim_id": "E-RISK:sensitivity3",
+            "evidence_id": "E-RISK",
+            "text": "Replacing hour_sin from -0.866 to its training median 0 changes the computed score from 0.0638 to 0.0522; sensitivity is not causal attribution."
+          },
+          {
+            "claim_id": "E-GRAPH:counts",
+            "evidence_id": "E-GRAPH",
+            "text": "The as-of graph has 20 nodes and 27 edges. The current device is D0214."
+          },
+          {
+            "claim_id": "E-GRAPH:links",
+            "evidence_id": "E-GRAPH",
+            "text": "The current device has 0 other prior linked accounts in the available history. This is not proof that fraud is present or absent."
+          },
+          {
+            "claim_id": "E-GRAPH:view",
+            "evidence_id": "E-GRAPH",
+            "text": "The bounded displayed subgraph contains 20 nodes, including 2 distinct device node(s) (D0214, D0525). This does not imply all historical transactions use the current device."
+          },
+          {
+            "claim_id": "P03:policy",
+            "evidence_id": "P03",
+            "text": "Human review and uncertainty (fictional policy): A model score is an investigation signal, not a verdict. Escalate uncertain or flagged cases for human review. Document evidence and limitations; never automatically block a payment in this demo."
+          },
+          {
+            "claim_id": "P01:policy",
+            "evidence_id": "P01",
+            "text": "Unusual payment amount (fictional policy): For an unusual payment amount relative to account history, review prior payment amounts and supporting records. Request human verification; do not infer fraud from amount alone."
+          },
+          {
+            "claim_id": "P09:policy",
+            "evidence_id": "P09",
+            "text": "Investigation audit trail (fictional policy): Record the transaction identifier, evidence identifiers, model version, retrieval method and review rationale. Clearly distinguish observation from inference."
+          }
+        ],
+        "tool_calls": [],
+        "token_usage": {
+          "input_tokens": 739,
+          "output_tokens": 308,
+          "total_tokens": 1047
+        },
+        "selection": {
+          "valid": true,
+          "reason": "accepted",
+          "finish_reason": "stop",
+          "claim_ids": [
+            "E-RISK:score",
+            "E-RISK:sensitivity1",
+            "E-RISK:sensitivity2",
+            "E-RISK:sensitivity3",
+            "E-GRAPH:counts",
+            "E-GRAPH:links",
+            "E-GRAPH:view",
+            "P03:policy",
+            "P01:policy",
+            "P09:policy"
+          ]
+        },
+        "citation_check": {
+          "cited": [
+            "E-GRAPH",
+            "E-RISK",
+            "P01",
+            "P03",
+            "P09"
+          ],
+          "unknown": [],
+          "missing": [],
+          "all_known": true,
+          "complete": true,
+          "note": "Identifier coverage only; not independent proof of factual correctness."
+        },
+        "raw_citation_check": {
+          "cited": [
+            "E-GRAPH",
+            "E-RISK",
+            "P01",
+            "P03",
+            "P09"
+          ],
+          "unknown": [],
+          "missing": [],
+          "all_known": true,
+          "complete": true,
+          "note": "Identifier coverage only; not independent proof of factual correctness."
+        }
+      }
+    },
+    "citation_check": {
+      "cited": [
+        "E-GRAPH",
+        "E-RISK",
+        "P01",
+        "P03",
+        "P09"
+      ],
+      "unknown": [],
+      "missing": [],
+      "all_known": true,
+      "complete": true,
+      "note": "Identifier coverage only; not independent proof of factual correctness."
+    },
+    "raw_citation_check": {
+      "cited": [
+        "E-GRAPH",
+        "E-RISK",
+        "P01",
+        "P03",
+        "P09"
+      ],
+      "unknown": [],
+      "missing": [],
+      "all_known": true,
+      "complete": true,
+      "note": "Identifier coverage only; not independent proof of factual correctness."
+    },
+    "selection": {
+      "valid": true,
+      "reason": "accepted",
+      "finish_reason": "stop",
+      "claim_ids": [
+        "E-RISK:score",
+        "E-RISK:sensitivity1",
+        "E-RISK:sensitivity2",
+        "E-RISK:sensitivity3",
+        "E-GRAPH:counts",
+        "E-GRAPH:links",
+        "E-GRAPH:view",
+        "P03:policy",
+        "P01:policy",
+        "P09:policy"
+      ]
+    },
+    "output_mode": "model_selected",
+    "warning": "Facts are rendered from synthetic case evidence. Invalid model selections use a labelled deterministic fallback; no automatic payment action or fraud verdict.",
+    "context": {
+      "tx_id": "T005000",
+      "retrieval": "graph",
+      "mode": "multi",
+      "model_requested": "openai/gpt-oss-20b"
+    }
+  }
+}

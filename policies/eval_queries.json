@@ -1,0 +1,12 @@
+[
+["a payment far above typical spending","P01"],["expensive purchase compared with earlier payments","P01"],["check amount against account history","P01"],
+["several users on the same handset","P02"],["multiple accounts share a computer","P02"],["common device ownership linkage","P02"],
+["should an analyst decide manually","P03"],["model flags uncertain case for oversight","P03"],["should a score automatically block payment","P03"],
+["avoid exposing secret credentials","P04"],["minimize sensitive personal information","P04"],["protect full card details","P04"],
+["check the seller's earlier activity","P05"],["vendor context for anomaly","P05"],["store transaction history","P05"],
+["brand new handset never seen","P06"],["first time unfamiliar browser","P06"],["replacement device verification","P06"],
+["no baseline for a new account","P07"],["sparse past records comparison","P07"],["missing historical context","P07"],
+["simulated score not a real probability","P08"],["calibration and representative data","P08"],["monitor model drift","P08"],
+["record evidence identifiers and rationale","P09"],["document the model version and retrieval method","P09"],["keep an investigation audit trail","P09"],
+["avoid future information leakage","P10"],["exclude retrospective labels","P10"],["only use events before timestamp","P10"]
+]

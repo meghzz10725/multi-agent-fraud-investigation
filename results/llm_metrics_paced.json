@@ -1,0 +1,270 @@
+{
+  "config": {
+    "version": "paced-v2.2",
+    "model_requested": "openai/gpt-oss-20b",
+    "seed": 42,
+    "cases": 3,
+    "case_ids": [
+      "T011637",
+      "T011578",
+      "T010455"
+    ],
+    "execution": "live",
+    "min_request_interval_s": 21.0,
+    "inputs": {
+      "transactions.csv": "560d92697a3c4d05acaecdc5c5c223d9d77966cdcf031ccb3ea314f65ddefeeb",
+      "model.joblib": "8ba59e603925711a8ff5380826acc39a915c2c98eb512744aaed75c6e17e0088",
+      "transactions.sqlite": "681a08bf8f60d4542d530b7fff0b295c850d81498e2adb553669dc2a6d3e797a",
+      "policies.json": "0af17b39456cc682c794a6980c58a3cc671a642b63d8f29d22f004e8dafb35fa"
+    },
+    "code": {
+      "agent.py": "5592beb40d2afbb5ffe39af1542819e45fc784d9980ec2a8d66ad351085589b7",
+      "provider.py": "f540e4cb4c13c6b1793370105f5c3e2f48a84f530d6cf6802532d20d08241753",
+      "llm_eval.py": "76e717848acd9bcb1913e247c262a300a5aec39549616b568569047c0f01121f",
+      "workflow.py": "39f40c398af760dd8f115412b4a9f6e19e76e44d1b6ca8340aeb4d03addc37b6",
+      "evidence.py": "668de4750291b30b9d5038b9d56d703f641f76e8297efe507dbe91b788458216"
+    }
+  },
+  "model_requested": "openai/gpt-oss-20b",
+  "seed": 42,
+  "cases": 3,
+  "status": "completed",
+  "runs": [
+    {
+      "case": "T011637",
+      "mode": "single",
+      "ok": true,
+      "tool_count": 3,
+      "required_tool_coverage": 1.0,
+      "citation_coverage": 1.0,
+      "unknown_citations": 0,
+      "tokens": {
+        "input_tokens": 2714,
+        "output_tokens": 693,
+        "total_tokens": 3407
+      },
+      "grounded_selection_valid": true,
+      "output_mode": "model_selected",
+      "note": "ID coverage measures citation existence, not entailment.",
+      "latency_ms": 65944.32450039312
+    },
+    {
+      "case": "T011637",
+      "mode": "multi",
+      "ok": true,
+      "tool_count": 3,
+      "required_tool_coverage": 1.0,
+      "citation_coverage": 1.0,
+      "unknown_citations": 0,
+      "tokens": {
+        "input_tokens": 3054,
+        "output_tokens": 1301,
+        "total_tokens": 4355
+      },
+      "grounded_selection_valid": true,
+      "output_mode": "model_selected",
+      "note": "ID coverage measures citation existence, not entailment.",
+      "latency_ms": 146666.3016001694
+    },
+    {
+      "case": "T011578",
+      "mode": "single",
+      "ok": true,
+      "tool_count": 3,
+      "required_tool_coverage": 1.0,
+      "citation_coverage": 1.0,
+      "unknown_citations": 0,
+      "tokens": {
+        "input_tokens": 2740,
+        "output_tokens": 540,
+        "total_tokens": 3280
+      },
+      "grounded_selection_valid": true,
+      "output_mode": "model_selected",
+      "note": "ID coverage measures citation existence, not entailment.",
+      "latency_ms": 83671.82829976082
+    },
+    {
+      "case": "T011578",
+      "mode": "multi",
+      "ok": true,
+      "tool_count": 3,
+      "required_tool_coverage": 1.0,
+      "citation_coverage": 1.0,
+      "unknown_citations": 0,
+      "tokens": {
+        "input_tokens": 3074,
+        "output_tokens": 1404,
+        "total_tokens": 4478
+      },
+      "grounded_selection_valid": true,
+      "output_mode": "model_selected",
+      "note": "ID coverage measures citation existence, not entailment.",
+      "latency_ms": 146918.648599647
+    },
+    {
+      "case": "T010455",
+      "mode": "single",
+      "ok": true,
+      "tool_count": 3,
+      "required_tool_coverage": 1.0,
+      "citation_coverage": 1.0,
+      "unknown_citations": 0,
+      "tokens": {
+        "input_tokens": 2724,
+        "output_tokens": 464,
+        "total_tokens": 3188
+      },
+      "grounded_selection_valid": true,
+      "output_mode": "model_selected",
+      "note": "ID coverage measures citation existence, not entailment.",
+      "latency_ms": 83573.13699973747
+    },
+    {
+      "case": "T010455",
+      "mode": "multi",
+      "ok": true,
+      "tool_count": 3,
+      "required_tool_coverage": 1.0,
+      "citation_coverage": 1.0,
+      "unknown_citations": 0,
+      "tokens": {
+        "input_tokens": 3066,
+        "output_tokens": 1203,
+        "total_tokens": 4269
+      },
+      "grounded_selection_valid": true,
+      "output_mode": "model_selected",
+      "note": "ID coverage measures citation existence, not entailment.",
+      "latency_ms": 146929.44229999557
+    }
+  ],
+  "attempt_history": [
+    {
+      "case": "T011637",
+      "mode": "single",
+      "ok": true,
+      "tool_count": 3,
+      "required_tool_coverage": 1.0,
+      "citation_coverage": 1.0,
+      "unknown_citations": 0,
+      "tokens": {
+        "input_tokens": 2714,
+        "output_tokens": 693,
+        "total_tokens": 3407
+      },
+      "grounded_selection_valid": true,
+      "output_mode": "model_selected",
+      "note": "ID coverage measures citation existence, not entailment.",
+      "latency_ms": 65944.32450039312
+    },
+    {
+      "case": "T011637",
+      "mode": "multi",
+      "ok": true,
+      "tool_count": 3,
+      "required_tool_coverage": 1.0,
+      "citation_coverage": 1.0,
+      "unknown_citations": 0,
+      "tokens": {
+        "input_tokens": 3054,
+        "output_tokens": 1301,
+        "total_tokens": 4355
+      },
+      "grounded_selection_valid": true,
+      "output_mode": "model_selected",
+      "note": "ID coverage measures citation existence, not entailment.",
+      "latency_ms": 146666.3016001694
+    },
+    {
+      "case": "T011578",
+      "mode": "single",
+      "ok": true,
+      "tool_count": 3,
+      "required_tool_coverage": 1.0,
+      "citation_coverage": 1.0,
+      "unknown_citations": 0,
+      "tokens": {
+        "input_tokens": 2740,
+        "output_tokens": 540,
+        "total_tokens": 3280
+      },
+      "grounded_selection_valid": true,
+      "output_mode": "model_selected",
+      "note": "ID coverage measures citation existence, not entailment.",
+      "latency_ms": 83671.82829976082
+    },
+    {
+      "case": "T011578",
+      "mode": "multi",
+      "ok": true,
+      "tool_count": 3,
+      "required_tool_coverage": 1.0,
+      "citation_coverage": 1.0,
+      "unknown_citations": 0,
+      "tokens": {
+        "input_tokens": 3074,
+        "output_tokens": 1404,
+        "total_tokens": 4478
+      },
+      "grounded_selection_valid": true,
+      "output_mode": "model_selected",
+      "note": "ID coverage measures citation existence, not entailment.",
+      "latency_ms": 146918.648599647
+    },
+    {
+      "case": "T010455",
+      "mode": "single",
+      "ok": true,
+      "tool_count": 3,
+      "required_tool_coverage": 1.0,
+      "citation_coverage": 1.0,
+      "unknown_citations": 0,
+      "tokens": {
+        "input_tokens": 2724,
+        "output_tokens": 464,
+        "total_tokens": 3188
+      },
+      "grounded_selection_valid": true,
+      "output_mode": "model_selected",
+      "note": "ID coverage measures citation existence, not entailment.",
+      "latency_ms": 83573.13699973747
+    },
+    {
+      "case": "T010455",
+      "mode": "multi",
+      "ok": true,
+      "tool_count": 3,
+      "required_tool_coverage": 1.0,
+      "citation_coverage": 1.0,
+      "unknown_citations": 0,
+      "tokens": {
+        "input_tokens": 3066,
+        "output_tokens": 1203,
+        "total_tokens": 4269
+      },
+      "grounded_selection_valid": true,
+      "output_mode": "model_selected",
+      "note": "ID coverage measures citation existence, not entailment.",
+      "latency_ms": 146929.44229999557
+    }
+  ],
+  "mode_summary": {
+    "single": {
+      "successes": 3,
+      "grounded_selections": 3,
+      "attempts": 3,
+      "planned": 3,
+      "rate_limited_attempts": 0
+    },
+    "multi": {
+      "successes": 3,
+      "grounded_selections": 3,
+      "attempts": 3,
+      "planned": 3,
+      "rate_limited_attempts": 0
+    }
+  },
+  "provider_cost": "Not estimated; partial failed-call token usage may be unavailable.",
+  "limitations": "No human factual-entailment labels. Latency is wall time including pacing and retries, not pure inference latency. Pacing serializes live provider calls; not a parallel-throughput benchmark."
+}

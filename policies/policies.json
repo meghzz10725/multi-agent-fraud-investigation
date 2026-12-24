@@ -1,0 +1,12 @@
+[
+ {"id":"P01","title":"Unusual payment amount","concepts":["amount","history"],"text":"For an unusual payment amount relative to account history, review prior payment amounts and supporting records. Request human verification; do not infer fraud from amount alone."},
+ {"id":"P02","title":"Shared device review","concepts":["device","linkage"],"text":"When a shared device is associated with several accounts, review device linkage and account ownership. Shared devices can be legitimate; seek additional independent evidence."},
+ {"id":"P03","title":"Human review and uncertainty","concepts":["review","uncertainty"],"text":"A model score is an investigation signal, not a verdict. Escalate uncertain or flagged cases for human review. Document evidence and limitations; never automatically block a payment in this demo."},
+ {"id":"P04","title":"Data minimization","concepts":["privacy"],"text":"Use synthetic or authorized data only. Do not expose personal information, credentials or full card details. Record only relevant evidence."},
+ {"id":"P05","title":"Merchant context","concepts":["merchant"],"text":"Review merchant transaction history and context before interpreting anomalies. Merchant activity alone cannot establish fraud."},
+ {"id":"P06","title":"Previously unseen device","concepts":["novelty","device"],"text":"A device not previously observed for an account may warrant additional verification. A replacement phone or first-time login can be legitimate; require corroborating evidence."},
+ {"id":"P07","title":"Insufficient historical evidence","concepts":["history","uncertainty"],"text":"When account history is sparse, avoid conclusions based on comparisons with a missing baseline. Document missing context and seek human review."},
+ {"id":"P08","title":"Model limitations and calibration","concepts":["calibration","uncertainty"],"text":"A score trained on simulated transactions is not a calibrated probability of real fraud. Assess calibration, drift and representative data before practical use."},
+ {"id":"P09","title":"Investigation audit trail","concepts":["audit","review"],"text":"Record the transaction identifier, evidence identifiers, model version, retrieval method and review rationale. Clearly distinguish observation from inference."},
+ {"id":"P10","title":"Temporal integrity","concepts":["temporal","history"],"text":"Use only evidence observed as of the investigated event. Exclude future events and retrospective labels from live investigations to prevent information leakage."}
+]

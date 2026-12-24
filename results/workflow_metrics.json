@@ -1,0 +1,42 @@
+{
+  "seed": 42,
+  "cases": 80,
+  "retrieval_queries": 30,
+  "retrieval": {
+    "lexical": {
+      "recall_at_2": 0.8666666666666667,
+      "mrr_at_2": 0.8166666666666667
+    },
+    "semantic": {
+      "recall_at_2": 1.0,
+      "mrr_at_2": 1.0
+    },
+    "hybrid": {
+      "recall_at_2": 1.0,
+      "mrr_at_2": 1.0
+    }
+  },
+  "schema_valid_rate": 1.0,
+  "as_of_graph_consistency": 1.0,
+  "policy_ablation": {
+    "lexical": 0.9875,
+    "hybrid": 0.9875,
+    "graph": 0.9875
+  },
+  "offline_agent_comparison": {
+    "single": {
+      "mean_evidence_coverage": 1.0,
+      "mean_tool_calls": 3.0,
+      "p50_ms": 5.592332999981409
+    },
+    "multi": {
+      "mean_evidence_coverage": 1.0,
+      "mean_tool_calls": 3.0,
+      "p50_ms": 11.552547500059518
+    }
+  },
+  "workflow_p50_ms": 37.86834100003489,
+  "workflow_p95_ms": 48.20777615013866,
+  "llm_evaluation": "not run; live evaluation requires provider key",
+  "limitations": "Handcrafted policy queries, rule-defined case targets and offline extractive controllers. No evidence of neural LLM quality or real fraud efficacy."
+}
