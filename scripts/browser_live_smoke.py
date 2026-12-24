@@ -20,6 +20,7 @@ with sync_playwright() as p:
     page.route("**/health", health)
     live_calls=[]
     def live(route):
+        assert route.request.headers.get("x-demo-token") == "test-only-"+"a"*40
         parsed=urlparse(route.request.url)
         context={"tx_id":parsed.path.split("/")[-2],"mode":parse_qs(parsed.query)["mode"][0],
                  "retrieval":parse_qs(parsed.query)["retrieval"][0],"model_requested":"stub"}
@@ -47,6 +48,7 @@ with sync_playwright() as p:
     expect(page.locator("#policyMethod")).to_have_text("semantic")
     # Edit dropdown without refreshing report: live must still use displayed evidence.
     page.locator("#retrieval").select_option("lexical")
+    page.locator("#llmToken").fill("test-only-"+"a"*40)
     page.locator("#llm").click()
     expect(page.locator("#llmnotes")).to_contain_text("Validated LLM evidence selection")
     assert live_calls == [{"tx_id":"T005000","mode":"multi","retrieval":"semantic","model_requested":"stub"}], live_calls

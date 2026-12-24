@@ -42,10 +42,12 @@ async function investigate(){let seq=++request,id=$("tx").value.trim().toUpperCa
  catch(e){if(seq===request){$("report").hidden=true;latest=null;status(e.message,true)}}finally{if(seq===request){$("run").disabled=false;updateLiveButton()}}
 }
 function updateLiveButton(){
+ $("llmAccess").hidden=!llmEnabled;
+ $("llmToken").disabled=llmBusy;
  $("llm").disabled=!llmEnabled||llmBusy||!latest||$("run").disabled;
  $("llmHint").textContent=!llmEnabled?"Live provider disabled on this server. Offline investigation remains available.":
  llmBusy?"A live investigation is running. Requests are deliberately paced.":latest?
- "Uses the displayed case, "+latest.retrieval_mode+" retrieval and "+latest.investigator.mode+" mode. Allow several minutes.":"";
+ "Uses the displayed case, "+latest.retrieval_mode+" retrieval and "+latest.investigator.mode+" mode. Enter your private access code; allow several minutes.":"";
 }
 function renderLive(d){
  const box=$("llmnotes");box.replaceChildren();const ok=d.selection?.valid===true&&d.output_mode==="model_selected";
@@ -106,11 +108,14 @@ document.querySelectorAll(".nav[data-tab]").forEach(b=>b.onclick=()=>{document.q
 $("searchform").onsubmit=e=>{e.preventDefault();offset=0;queue()};$("prev").onclick=()=>{offset=Math.max(0,offset-15);queue()};$("next").onclick=()=>{offset+=15;queue()};$("run").onclick=investigate;$("tx").onkeydown=e=>{if(e.key==="Enter")investigate()};$("export").onclick=()=>{if(!latest)return;const url=URL.createObjectURL(new Blob([JSON.stringify(latest,null,2)],{type:"application/json"}));let a=document.createElement("a");a.href=url;a.download=latest.tx_id+"-investigation.json";a.click();URL.revokeObjectURL(url)};
 $("llm").onclick=async()=>{
  if(!latest||!llmEnabled||llmBusy||$("run").disabled)return;
+ const token=$("llmToken").value;
+ if(!token){$("llmnotes").textContent="Enter the private demo access code.";return}
+ $("llmToken").value="";
  const base=latest,seq=request,id=base.tx_id,mode=base.investigator.mode,retrieval=base.retrieval_mode;
  llmBusy=true;delete base.live_llm;updateLiveButton();
  const began=Date.now(),tick=()=>{if(latest===base&&request===seq)$("llmnotes").textContent="Calling provider · "+Math.floor((Date.now()-began)/1000)+"s elapsed. Request pacing is intentional."};
  tick();const timer=setInterval(tick,1000);
- try{let d=await api("/investigations/"+encodeURIComponent(id)+"/llm?mode="+encodeURIComponent(mode)+"&retrieval="+encodeURIComponent(retrieval),{method:"POST"});
+ try{let d=await api("/investigations/"+encodeURIComponent(id)+"/llm?mode="+encodeURIComponent(mode)+"&retrieval="+encodeURIComponent(retrieval),{method:"POST",headers:{"X-Demo-Token":token}});
  if(latest===base&&request===seq){base.live_llm=d;renderLive(d)}
  }catch(e){if(latest===base&&request===seq)$("llmnotes").replaceChildren(el("p","error",e.message))}
  finally{clearInterval(timer);llmBusy=false;updateLiveButton()}
