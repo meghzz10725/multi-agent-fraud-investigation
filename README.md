@@ -429,6 +429,3 @@ RNS Institute of Technology, Bengaluru
 - [LinkedIn](https://www.linkedin.com/in/meghana-r-79a701291/)
 
 ---
-
-Independent AI/ML portfolio research project.
-Not affiliated with PayPal or any other financial institution.
